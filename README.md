@@ -80,7 +80,7 @@ One finite fixture certificate:
 
 Every other verdict, including both 64-record cases, comes from the compiled program. The kernel has checked the decision procedure it runs ([`subsumes_iff`](lean/Decide.lean#L30), [`exact_inclusion`](lean/Power.lean#L219), [`leak_certificate`](lean/Strategy.lean#L120)), not each run.
 
-[`lean/`](lean) holds 208 theorems written by hand. [`Inventory.lean`](lean/Inventory.lean) checks all 995 kernel constants in those modules, compiler-generated ones included, against `{propext, Quot.sound}` during `lake build`, and `bridge.py` checks the hand-written count against the source text. Zero `sorry`, zero `native_decide`, warnings are errors. [`evidence/axioms.txt`](evidence/axioms.txt) records the per-module counts.
+[`lean/`](lean) holds 208 theorems written by hand. [`Inventory.lean`](lean/Inventory.lean) checks all 995 kernel constants in those modules, compiler-generated ones included, against `{propext, Quot.sound}` during `lake build`, and `bridge.py` checks the hand-written count against the source text. Zero `sorry`, zero `native_decide`, warnings are errors. [`evidence/axioms.txt`](evidence/axioms.txt) records the per-module counts. CI then exports every module with its full import closure, 62,928 declarations from `Init` up and `ExportFixture.verdict` among them, and re-checks them with [nanoda](https://github.com/ammkrn/nanoda_lib), an independent kernel that ships with the Lean 4.35.0 toolchain.
 
 ## Write a policy
 

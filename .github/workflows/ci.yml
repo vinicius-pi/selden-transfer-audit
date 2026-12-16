@@ -37,6 +37,59 @@ jobs:
       - name: Axiom inventory
         run: lake env lean lean/Inventory.lean
 
+      # nanoda and lean4export ship with the toolchain pinned in lean-toolchain.
+      # The four roots are Inventory's imports: all 17 modules, the vendored
+      # public sources and Init, ExportFixture's whole closure included.
+      # Init uses Classical.choice, so nanoda admits it; Inventory.lean keeps
+      # the 995 constants of the 17 modules inside {propext, Quot.sound}.
+      - name: Independent kernel check (nanoda)
+        run: |
+          dir="$RUNNER_TEMP/kernel"
+          mkdir -p "$dir"
+          lake env leanexport AuditMain VetoMoments MenuBarrier ExportFixture > "$dir/export.ndjson"
+          head -n 1 "$dir/export.ndjson" | grep -q '"lean":{"githash":"[0-9a-f]*","version":"4.35.0"}'
+          if grep -q '"str":"trustCompiler"' "$dir/export.ndjson"; then
+            echo "Lean.trustCompiler is in the closure"
+            exit 1
+          fi
+          # nanoda accepts an empty file, so first require the headline theorems.
+          python -I -B - "$dir/export.ndjson" <<'EOF'
+          import json, re, sys
+
+          need = {"ExportFixture.verdict", "MenuWindow.sufficient", "MenuWindow.check_iff",
+                  "MenuBarrier.sharp", "OrderBarrier.obstruction"}
+          names, theorems = {0: ""}, set()
+          with open(sys.argv[1], encoding="utf-8") as export:
+              for line in export:
+                  if line.startswith('{"in":'):
+                      row = json.loads(line)
+                      part = row.get("str") or row.get("num")
+                      if part is not None:
+                          last = part["str"] if "str" in part else str(part["i"])
+                          names[row["in"]] = f"{names[part['pre']]}.{last}" if part["pre"] else last
+                  elif line.startswith('{"thm":'):
+                      theorems.add(int(re.search(r'"name":(\d+)', line).group(1)))
+          found = need & {names[i] for i in theorems}
+          assert found == need, f"missing from the export: {sorted(need - found)}"
+          print(f"{len(theorems)} theorems exported, including {', '.join(sorted(need))}")
+          EOF
+          config() {
+            printf '{"export_file_path":"%s","use_stdin":false,"permitted_axioms":%s,' "$dir/export.ndjson" "$1"
+            printf '"unpermitted_axiom_hard_error":false,"nat_extension":true,"string_extension":true,'
+            printf '"num_threads":4,"print_axioms":true,"pp_to_stdout":true,"print_success_message":true}\n'
+          }
+          config '["propext","Classical.choice","Quot.sound"]' > "$dir/nanoda.json"
+          lake env nanoda_bin "$dir/nanoda.json" | tee "$dir/nanoda.log"
+          grep -q '^Checked [0-9]* declarations with no errors' "$dir/nanoda.log"
+          config '["propext","Quot.sound"]' > "$dir/negative.json"
+          code=0
+          lake env nanoda_bin "$dir/negative.json" > "$dir/negative.log" 2>&1 || code=$?
+          if [ "$code" -eq 0 ]; then
+            echo "nanoda accepted the closure without Classical.choice"
+            exit 1
+          fi
+          grep -m 1 'declaration not found' "$dir/negative.log"
+
       - name: Kernel fixture matches the example file and its receipt
         run: |
           python -I -B - <<'EOF'
