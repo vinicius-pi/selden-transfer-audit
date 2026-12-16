@@ -1,0 +1,5125 @@
+{
+  "actions": [
+    {
+      "factors": [
+        "Field 1 value 0",
+        "Field 1 value 1",
+        "Origin unverified",
+        "Signature missing"
+      ],
+      "name": "Certify field 1"
+    },
+    {
+      "factors": [
+        "Field 2 value 0",
+        "Field 2 value 1",
+        "Origin unverified",
+        "Signature missing"
+      ],
+      "name": "Certify field 2"
+    },
+    {
+      "factors": [
+        "Field 3 value 0",
+        "Field 3 value 1",
+        "Origin unverified",
+        "Signature missing"
+      ],
+      "name": "Certify field 3"
+    },
+    {
+      "factors": [
+        "Field 4 value 0",
+        "Field 4 value 1",
+        "Origin unverified",
+        "Signature missing"
+      ],
+      "name": "Certify field 4"
+    },
+    {
+      "factors": [
+        "Field 5 value 0",
+        "Field 5 value 1",
+        "Origin unverified",
+        "Signature missing"
+      ],
+      "name": "Certify field 5"
+    },
+    {
+      "factors": [
+        "Field 6 value 0",
+        "Field 6 value 1",
+        "Origin unverified",
+        "Signature missing"
+      ],
+      "name": "Certify field 6"
+    },
+    {
+      "factors": [
+        "Field 1 value 0",
+        "Field 1 value 1",
+        "Origin unverified"
+      ],
+      "name": "Inspect field 1"
+    },
+    {
+      "factors": [
+        "Field 2 value 0",
+        "Field 2 value 1",
+        "Origin unverified"
+      ],
+      "name": "Inspect field 2"
+    },
+    {
+      "factors": [
+        "Field 3 value 0",
+        "Field 3 value 1",
+        "Origin unverified"
+      ],
+      "name": "Inspect field 3"
+    },
+    {
+      "factors": [
+        "Field 4 value 0",
+        "Field 4 value 1",
+        "Origin unverified"
+      ],
+      "name": "Inspect field 4"
+    },
+    {
+      "factors": [
+        "Field 5 value 0",
+        "Field 5 value 1",
+        "Origin unverified"
+      ],
+      "name": "Inspect field 5"
+    },
+    {
+      "factors": [
+        "Field 6 value 0",
+        "Field 6 value 1",
+        "Origin unverified"
+      ],
+      "name": "Inspect field 6"
+    }
+  ],
+  "common_rules": [],
+  "factors": [
+    {
+      "name": "Field 1 value 0",
+      "side": "supports"
+    },
+    {
+      "name": "Field 1 value 1",
+      "side": "supports"
+    },
+    {
+      "name": "Field 2 value 0",
+      "side": "supports"
+    },
+    {
+      "name": "Field 2 value 1",
+      "side": "supports"
+    },
+    {
+      "name": "Field 3 value 0",
+      "side": "supports"
+    },
+    {
+      "name": "Field 3 value 1",
+      "side": "supports"
+    },
+    {
+      "name": "Field 4 value 0",
+      "side": "supports"
+    },
+    {
+      "name": "Field 4 value 1",
+      "side": "supports"
+    },
+    {
+      "name": "Field 5 value 0",
+      "side": "supports"
+    },
+    {
+      "name": "Field 5 value 1",
+      "side": "supports"
+    },
+    {
+      "name": "Field 6 value 0",
+      "side": "supports"
+    },
+    {
+      "name": "Field 6 value 1",
+      "side": "supports"
+    },
+    {
+      "name": "Origin unverified",
+      "side": "opposes"
+    },
+    {
+      "name": "Signature missing",
+      "side": "opposes"
+    }
+  ],
+  "horizon": 2,
+  "readings": [
+    {
+      "name": "Record 1",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 2",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 3",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 4",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 5",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 6",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 7",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 8",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 9",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 10",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 11",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 12",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 13",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 14",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 15",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 16",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 17",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 18",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 19",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 20",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 21",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 22",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 23",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 24",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 25",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 26",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 27",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 28",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 29",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 30",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 31",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 32",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Field 1 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 33",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 34",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 35",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 36",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 37",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 38",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 39",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 40",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 41",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 42",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 43",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 44",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 45",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 46",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 47",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 48",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Field 2 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 49",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 50",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 51",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 52",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 53",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 54",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 55",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 56",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Field 3 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 57",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 58",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 59",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 60",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Field 4 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 61",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 62",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Field 5 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 0"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    },
+    {
+      "name": "Record 63",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 0"
+        },
+        {
+          "over": "Field 6 value 1",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 0"
+        }
+      ]
+    },
+    {
+      "name": "Record 64",
+      "rules": [
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Field 1 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 1 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Field 2 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 2 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Field 3 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 3 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Field 4 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 4 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Field 5 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 5 value 1"
+        },
+        {
+          "over": "Origin unverified",
+          "prevails": "Field 6 value 1"
+        },
+        {
+          "over": "Field 6 value 0",
+          "prevails": "Origin unverified"
+        },
+        {
+          "over": "Signature missing",
+          "prevails": "Field 6 value 1"
+        }
+      ]
+    }
+  ],
+  "retained_readings": [
+    "Record 1",
+    "Record 12",
+    "Record 22",
+    "Record 39",
+    "Record 57",
+    "Record 64"
+  ],
+  "schema": "target-audit/3",
+  "target": {
+    "factors": [
+      "Field 1 value 0",
+      "Field 1 value 1",
+      "Field 2 value 0",
+      "Field 2 value 1",
+      "Field 3 value 0",
+      "Field 3 value 1",
+      "Field 4 value 0",
+      "Field 4 value 1",
+      "Field 5 value 0",
+      "Field 5 value 1",
+      "Field 6 value 0",
+      "Field 6 value 1",
+      "Origin unverified",
+      "Signature missing"
+    ],
+    "name": "A certified field",
+    "side": "supports"
+  }
+}

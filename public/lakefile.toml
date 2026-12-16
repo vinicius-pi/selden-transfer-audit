@@ -1,0 +1,17 @@
+name = "PrecedentLean"
+defaultTargets = ["PrecedentLean"]
+testDriver = "PrecedentLeanTest"
+
+[[lean_lib]]
+name = "PrecedentLean"
+
+[[lean_lib]]
+name = "PrecedentLeanTest"
+globs = ["PrecedentLeanTest.+"]
+
+# The optional Blueprint adds 19 modules, including 10 benchmark modules.
+# Its catalogue includes declarations from shared modules. The axiom check
+# applies to the 157-target `{propext, Quot.sound}` portfolio.
+[[lean_lib]]
+name = "Blueprint"
+roots = ["Blueprint.Inventory"]

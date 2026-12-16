@@ -1,0 +1,14 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "PrecedentLean",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "public",
+   "copy": false,
+   "configFile": "lakefile.toml"}],
+ "name": "TransferAudit",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

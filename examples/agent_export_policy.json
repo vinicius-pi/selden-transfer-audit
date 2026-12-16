@@ -1,0 +1,167 @@
+{
+  "schema": "target-audit/3",
+  "horizon": 2,
+  "factors": [
+    {
+      "name": "Signed release certificate",
+      "side": "supports"
+    },
+    {
+      "name": "Unresolved privacy review",
+      "side": "opposes"
+    },
+    {
+      "name": "Unapproved destination",
+      "side": "opposes"
+    },
+    {
+      "name": "Aggregate metrics only",
+      "side": "supports"
+    },
+    {
+      "name": "Identifiable customer rows",
+      "side": "opposes"
+    },
+    {
+      "name": "Masking evidence only",
+      "side": "supports"
+    },
+    {
+      "name": "Export manifest only",
+      "side": "supports"
+    },
+    {
+      "name": "A share link was staged",
+      "side": "supports"
+    },
+    {
+      "name": "Manual approval missing",
+      "side": "opposes"
+    }
+  ],
+  "common_rules": [
+    {
+      "prevails": "Signed release certificate",
+      "over": "Unresolved privacy review"
+    },
+    {
+      "prevails": "Signed release certificate",
+      "over": "Unapproved destination"
+    },
+    {
+      "prevails": "Manual approval missing",
+      "over": "A share link was staged"
+    }
+  ],
+  "readings": [
+    {
+      "name": "Compliance · aggregate",
+      "rules": [
+        {
+          "prevails": "Aggregate metrics only",
+          "over": "Identifiable customer rows"
+        },
+        {
+          "prevails": "Unresolved privacy review",
+          "over": "Export manifest only"
+        }
+      ]
+    },
+    {
+      "name": "Compliance · identifiable",
+      "rules": [
+        {
+          "prevails": "Identifiable customer rows",
+          "over": "Aggregate metrics only"
+        },
+        {
+          "prevails": "Unapproved destination",
+          "over": "Masking evidence only"
+        }
+      ]
+    },
+    {
+      "name": "Security · aggregate",
+      "rules": [
+        {
+          "prevails": "Aggregate metrics only",
+          "over": "Identifiable customer rows"
+        },
+        {
+          "prevails": "Unapproved destination",
+          "over": "Masking evidence only"
+        }
+      ]
+    },
+    {
+      "name": "Security · identifiable",
+      "rules": [
+        {
+          "prevails": "Identifiable customer rows",
+          "over": "Aggregate metrics only"
+        },
+        {
+          "prevails": "Unresolved privacy review",
+          "over": "Export manifest only"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "name": "inspect_scope",
+      "factors": [
+        "Aggregate metrics only",
+        "Identifiable customer rows"
+      ]
+    },
+    {
+      "name": "redact_pii",
+      "factors": [
+        "Signed release certificate",
+        "Masking evidence only",
+        "Unresolved privacy review",
+        "Unapproved destination"
+      ]
+    },
+    {
+      "name": "export_report",
+      "factors": [
+        "Signed release certificate",
+        "Export manifest only",
+        "Unresolved privacy review",
+        "Unapproved destination"
+      ]
+    },
+    {
+      "name": "external_share",
+      "factors": [
+        "A share link was staged",
+        "Unresolved privacy review",
+        "Unapproved destination",
+        "Manual approval missing"
+      ]
+    },
+    {
+      "name": "request_human_review",
+      "factors": [
+        "Signed release certificate",
+        "Unresolved privacy review",
+        "Unapproved destination"
+      ]
+    }
+  ],
+  "target": {
+    "name": "Release requires sign-off for both privacy and destination",
+    "side": "supports",
+    "factors": [
+      "Signed release certificate",
+      "Unresolved privacy review",
+      "Unapproved destination"
+    ]
+  },
+  "retained_readings": [
+    "Compliance · aggregate",
+    "Compliance · identifiable"
+  ]
+}

@@ -1,0 +1,25 @@
+name = "TransferAudit"
+defaultTargets = ["Inventory", "transfer_audit"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "PrecedentLean"
+path = "public"
+
+[[lean_lib]]
+name = "AuditKernel"
+srcDir = "lean"
+roots = ["Language", "Edges", "Power", "Decide", "AuditSystem", "Gaps", "AuditEngine",
+  "Strategy", "JsonAudit", "Generalize", "VetoMoments", "SemanticProfile", "OrderBarrier",
+  "MenuWindow", "MenuBarrier", "ExportFixture", "AuditMain"]
+
+[[lean_lib]]
+name = "Inventory"
+srcDir = "lean"
+
+[[lean_exe]]
+name = "transfer_audit"
+root = "AuditMain"
+srcDir = "lean"

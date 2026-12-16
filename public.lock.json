@@ -1,0 +1,135 @@
+{
+  "commit": "fa31d79aa983c1c64f841b34ccf3b853990c7a03",
+  "files": {
+    "LICENSE": {
+      "blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "PrecedentLean/AdaptiveReadings.lean": {
+      "blob": "869b2769a89b51c6c9e021c4acb6e35d8a8add38",
+      "sha256": "c400abe017da5783e7a6a0c2b4e790d1837b9dbd3ff21a03bfda1d3a756e7ca5"
+    },
+    "PrecedentLean/BoundedSearch.lean": {
+      "blob": "c040c0393411e2adf7d9242781e9af63ce36b586",
+      "sha256": "41baa88f8c14f245af055fce7783fe5d7d9a65d74bedbafe2668aadd38bb4e85"
+    },
+    "PrecedentLean/BoundedWidthGames.lean": {
+      "blob": "1cd715b8759d0baa55d68301d36cfe02b52db94f",
+      "sha256": "f7c7b6339b863a292510e6f8a6b89b75420e9114192a4e9b5cb0480a9af57f17"
+    },
+    "PrecedentLean/CapturePolicy.lean": {
+      "blob": "34f28d46dc74b9c96ca4eba7c739bcd16406c5cb",
+      "sha256": "7b5ea888893765c796d93b4714943f808ff02c5205813e57f39d7116669050d5"
+    },
+    "PrecedentLean/ComplexityBounds.lean": {
+      "blob": "aca113c357614520cbcaa5df55577a4e78912508",
+      "sha256": "7fce562da46331449d92ae069be51e9a47ad4d868aeb72d76b4de5cf9e915de0"
+    },
+    "PrecedentLean/ContinuationMemory.lean": {
+      "blob": "35e2f6267835674f4210263a08fdcc384582c554",
+      "sha256": "909b8e56755834f148f5a0c7de54ff87b24eb68c78d6f367a06d7584304ca157"
+    },
+    "PrecedentLean/Core.lean": {
+      "blob": "c03a104ca97724d839f9c009cb5741fbc07ebd00",
+      "sha256": "054f99f78c206e2614a6c44e9ec67510ffffffa2b758482d512cc25415debd20"
+    },
+    "PrecedentLean/Dimensions.lean": {
+      "blob": "eafc9d646f0aa98ca9e30db3c7424794c44e2723",
+      "sha256": "f1065e78880cb0eeedf268cdc3d097ab33d87ddcb8692a2aad960b6d266f5f8a"
+    },
+    "PrecedentLean/EpistemicGames.lean": {
+      "blob": "19dbd1582ff0c4a0928c8f0c25e9939698067467",
+      "sha256": "9205e5d99b0d2de08ccef54562831c782a55f1d30dbf5397834eadc844b8beb3"
+    },
+    "PrecedentLean/EpistemicHohfeldian.lean": {
+      "blob": "2ed890b5ee64c390280c8e5b209acf9825c8107d",
+      "sha256": "e4f5dab8bb05d7c082cf08976621fa68a0131d4c4997790e7b3f7ad589fb3b1d"
+    },
+    "PrecedentLean/FiniteCapacity.lean": {
+      "blob": "8ccf445b2f475ecb1f70856bed49f7e1409bacaa",
+      "sha256": "1d6bf6751f00bac4d069f5cb3c99f50ada6f05b8f23612081da19f65650549cf"
+    },
+    "PrecedentLean/IndexedResilience.lean": {
+      "blob": "e2ac0c183c773ddf8c25c99be56e6818d612818f",
+      "sha256": "9d9be71c3f08be1fcb8d4964f9d0be741d500355f1a001b99dd2ff8b2a81b742"
+    },
+    "PrecedentLean/Level1.lean": {
+      "blob": "f895099f898a34263e3bc61b298b3605f9c711b3",
+      "sha256": "e292116af660b2fe6e1d78c9462b33e872cdcb5384bda2598f4338e9ed5b082c"
+    },
+    "PrecedentLean/Paraconsistent.lean": {
+      "blob": "fa85cec2a4bd9a19eb1465ae650deaead43ff674",
+      "sha256": "cf5cccea5f36fbfe762b232bfddf5a3c7eb971f282f5fa88d3ec55b84080d308"
+    },
+    "PrecedentLean/PostRulingWidth.lean": {
+      "blob": "65949cb3f71c42d796a63a89d8a63224f295e717",
+      "sha256": "78fff86913c18732dcc128c7df46dccea8fd2e02152806109f7a7d8737f571f2"
+    },
+    "PrecedentLean/PrecedentGames.lean": {
+      "blob": "d73c48da6c26dc9abce966eaf506763eb7cb8039",
+      "sha256": "1eee59f894922ee7e16abaab7068ff32e972e4e93e7754fee94b4678a24e8002"
+    },
+    "PrecedentLean/ProbeWidth.lean": {
+      "blob": "168e535ec7de80a42f073fd3ec065fcb5599a30f",
+      "sha256": "e49064bc70769be911ace1c064e887964aa7cdafc544c38fa5a7252c286ca643"
+    },
+    "PrecedentLean/ProceduralBounds.lean": {
+      "blob": "3bc600feeaf2e65ffcef115bc4407cc268c8847a",
+      "sha256": "7116dd1f98f04e7ebfbae4f792eee2085e7979d80506fdf5aec8e6c51482724c"
+    },
+    "PrecedentLean/QuantifiedCNF.lean": {
+      "blob": "2070112ca949d89eab728039f766eec9f0fdf47a",
+      "sha256": "1345ac768591e068f5d450f8efc460fc4c0b08ecc1c69fa3db18ebd93206a4de"
+    },
+    "PrecedentLean/QuantifiedCapture.lean": {
+      "blob": "5eeef3b86b3ad554df6acfb72b485acfe3a83559",
+      "sha256": "edc01c78e4a0955a0c09e596f1fa83695e893a6943bf160e3fedeee15aafc1d8"
+    },
+    "PrecedentLean/QuantifiedSize.lean": {
+      "blob": "90ce37c7d452c770d5921aa7ac4bb0f251b99de6",
+      "sha256": "ee3d1e6b8d126a7d09dca77057ebcfe8e8a545f0a1aea35598a4908f6ae57399"
+    },
+    "PrecedentLean/ReasonModel.lean": {
+      "blob": "c2866fe45e8cc7d248a16af23dbeaaebcfcae3f7",
+      "sha256": "188055d2901a33e88418a7ed38662b684c6fa5a18d48a67f74588352349fb8ee"
+    },
+    "PrecedentLean/ReplyObligations.lean": {
+      "blob": "db4328ca96a6ca162fb4d0b01c840016bfe37682",
+      "sha256": "98c440e711439c82526f5809d26ee55b4ffba45094eb48d4e7e241f4de06379e"
+    },
+    "PrecedentLean/SameCapHittingSet.lean": {
+      "blob": "2429dcafd3867cc0c5068504fa1d5fe0d8cd051f",
+      "sha256": "130759f17bc25be9f244383d164a938337cc4e652444f11ec0e2748a7cc2db81"
+    },
+    "PrecedentLean/UniformReadings.lean": {
+      "blob": "40900b9225bfebb52a0c79aaf8768399beb9c775",
+      "sha256": "7f6e1b94ff833a56aafec2b75b1c184e1dae81dd27c996b26664c35740b53deb"
+    },
+    "PrecedentLean/VerifiedSolver.lean": {
+      "blob": "9927984830b960266cf0b60319c2f63092f1d630",
+      "sha256": "3a166bf32a6b80ffcb2e5b739f485d3727ff26866783ef74b9a935b42cc60f5b"
+    },
+    "PrecedentLean/WidthLift.lean": {
+      "blob": "a6aa7f35d6197aa679f8a1a9e14071e7ab66d812",
+      "sha256": "2dd8687045f9c66e24c794766ba055d63aa121ea6a1e5ee6535ca9627eee21ca"
+    },
+    "PrecedentLean/WidthOneRealization.lean": {
+      "blob": "7e3d8643ff0c994bc00565965c597d46e41c8965",
+      "sha256": "5599c9ebf4bc98ebeaf9c7e897a0e8ffc4e6278c33ecb093b279367eea12a89c"
+    },
+    "PrecedentLean/WidthOneSearch.lean": {
+      "blob": "7e4a462d5a9d8ef54443d4eeb35a2c142fe2a8fe",
+      "sha256": "041fdab81908ecc8a55b43009bfcbf415b109374885029cdbff8940e19688d5a"
+    },
+    "lakefile.toml": {
+      "blob": "b1baab4671b7712d1026da5b2523d768b1edeef8",
+      "sha256": "4496cd1084bdc0822eca0adb51074c27a0c8b9ce0a7070ded36757f8d8674159"
+    },
+    "lean-toolchain": {
+      "blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "release": "v0.3.0",
+  "root": "PrecedentLean.CapturePolicy"
+}

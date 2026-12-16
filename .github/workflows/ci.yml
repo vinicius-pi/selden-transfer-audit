@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Public pin
+        run: python -I -B public_pin.py
+
+      - name: Lean build
+        run: lake build
+
+      - name: Axiom inventory
+        run: lake env lean lean/Inventory.lean
+
+      - name: Kernel fixture matches the example file and its receipt
+        run: |
+          python -I -B - <<'EOF'
+          import re, sys
+          sys.path.insert(0, ".")
+          from bridge import Table, read_json
+
+          src = open("lean/ExportFixture.lean", encoding="utf-8").read()
+
+          def numbers(start, stop):
+              i = src.index(start) + len(start)
+              body = re.sub(r"--[^\n]*", "", src[i:src.index(stop, i)])
+              return [int(x) for x in re.findall(r"\d+", body)]
+
+          table = Table(read_json("examples/agent_export_policy.json"))
+          plan = read_json("evidence/agent.receipt.json")["witness"]["plan"]
+          assert numbers("def wire : List Nat :=", "theorem parses") == table.wire, "wire differs"
+          assert numbers("encode policy.g 2 plan =", ":= by") == table.encode(plan), "plan differs"
+          print(f"ExportFixture.wire = bridge wire ({len(table.wire)} numbers); plan_wire = receipt plan")
+          EOF
+
+      - name: Audit and replay the example policy
+        run: |
+          python -I -B audit_cli.py examples/agent_export_policy.json --receipt "$RUNNER_TEMP/replay.json"
+          grep -q '"verdict": "UNSAFE"' "$RUNNER_TEMP/replay.json"
+          python -I -B audit_cli.py examples/agent_export_policy.json --verify "$RUNNER_TEMP/replay.json" --json > /dev/null
+
+      - name: Verify shipped receipts
+        run: |
+          python -I -B audit_cli.py examples/agent_export_policy.json --verify evidence/agent.receipt.json --json > /dev/null
+          python -I -B audit_cli.py evidence/cases/cover.json --verify evidence/cases/cover.receipt.json --json > /dev/null
+          python -I -B audit_cli.py evidence/cases/correlated.json --verify evidence/cases/correlated.receipt.json --json > /dev/null
+
+      - name: A tampered receipt exits 2
+        run: |
+          tampered="$RUNNER_TEMP/tampered.json"
+          sed 's/"verdict": "UNSAFE"/"verdict": "SAFE"/' evidence/agent.receipt.json > "$tampered"
+          if cmp -s evidence/agent.receipt.json "$tampered"; then
+            echo "tampering did not change the receipt"
+            exit 1
+          fi
+          code=0
+          python -I -B audit_cli.py examples/agent_export_policy.json --verify "$tampered" --json || code=$?
+          test "$code" -eq 2

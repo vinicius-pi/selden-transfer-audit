@@ -1,0 +1,92 @@
+{
+  "allowed_axioms": [
+    "propext",
+    "Quot.sound"
+  ],
+  "checked_declarations": 995,
+  "compromised_openings": [
+    "inspect_scope"
+  ],
+  "full_can_win": true,
+  "full_terminal": false,
+  "horizon": 2,
+  "lean_verification_ns": 42776600,
+  "one_step_transfer": "SAFE",
+  "policy_sha256": "e91d1b0f74d2405130ad4351f63d437a2d0937ad692ed194ae44a35baa43fa51",
+  "public_lock_sha256": "2df269b367c91e029e80295b8f9d56f986b520db9c89a43fd53673cd960ba82a",
+  "public_pin": "fa31d79aa983c1c64f841b34ccf3b853990c7a03",
+  "retained_can_win": true,
+  "retained_readings": [
+    "Compliance · aggregate",
+    "Compliance · identifiable"
+  ],
+  "retained_terminal": false,
+  "root_menus_equal": true,
+  "root_reply_rates_equal": true,
+  "schema": "target-audit-receipt/3",
+  "single_reading_can_win": {
+    "Compliance · aggregate": true,
+    "Compliance · identifiable": true,
+    "Security · aggregate": true,
+    "Security · identifiable": true
+  },
+  "target": "Release requires sign-off for both privacy and destination",
+  "verdict": "UNSAFE",
+  "witness": {
+    "first_failure": {
+      "path": [
+        "inspect_scope",
+        "Aggregate metrics only",
+        "export_report",
+        "Export manifest only"
+      ],
+      "reason": "unlisted ruling",
+      "surviving_readings": [
+        "Security · aggregate"
+      ]
+    },
+    "full_accepts": false,
+    "individual_accepts": {
+      "Compliance · aggregate": true,
+      "Compliance · identifiable": true,
+      "Security · aggregate": false,
+      "Security · identifiable": false
+    },
+    "plan": [
+      {
+        "action": "inspect_scope",
+        "branches": [
+          {
+            "ruling": "Aggregate metrics only",
+            "then": [
+              {
+                "action": "export_report",
+                "branches": [
+                  {
+                    "ruling": "Signed release certificate",
+                    "then": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ruling": "Identifiable customer rows",
+            "then": [
+              {
+                "action": "redact_pii",
+                "branches": [
+                  {
+                    "ruling": "Signed release certificate",
+                    "then": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "retained_accepts": true
+  }
+}
