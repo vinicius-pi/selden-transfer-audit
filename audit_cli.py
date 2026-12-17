@@ -160,12 +160,12 @@ def render(doc):
             banner += " · every 1-step check agrees"
     lines = [
         banner,
-        f'{doc["target"]} | {doc["horizon"]} step(s)',
+        f'{doc["target"]} · {steps}',
         f'{len(doc["retained_readings"])} retained → {len(wins)} full readings',
-        f'One-step transfer {doc["one_step_transfer"]} | '
+        f'One-step transfer {doc["one_step_transfer"]} · '
         f'root-menu equality {"SAFE (equal rates)" if doc["root_reply_rates_equal"] else "DIFFERENT RATES"}',
         f'Single-reading feasibility {"SAFE" if individually == len(wins) else "MIXED" if individually else "NONE"}'
-        f' ({individually}/{len(wins)} can win independently)',
+        f' ({individually}/{len(wins)} can win alone)',
         f'Can win · retained {yn(doc["retained_can_win"])} · full {yn(doc["full_can_win"])}',
         'Compromised openings · ' + (", ".join(doc["compromised_openings"]) or "none"),
     ]
@@ -185,7 +185,7 @@ def render(doc):
         lines.append("Vacuous transfer · no retained positive strategy exists.")
     if "profiles" in doc:
         info = doc["profiles"]
-        lines.append(f'Through {doc["horizon"]} step(s) · retained subset · ' +
+        lines.append(f'Through {steps} · retained subset · ' +
                      ("equivalence proved" if info["window_matches"] else "no projected proof"))
         lines.append("All horizons · retained subset · " +
                      ("equivalence proved" if info["retained_matches"] else "no profile proof"))

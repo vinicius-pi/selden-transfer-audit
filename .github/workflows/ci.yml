@@ -31,6 +31,9 @@ jobs:
       - name: Public pin
         run: python -I -B public_pin.py
 
+      - name: Project wording
+        run: python -I -B check_wording.py
+
       - name: Lean build
         run: lake build
 

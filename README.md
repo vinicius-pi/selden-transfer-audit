@@ -1,6 +1,6 @@
 # Two-step transfer audit
 
-A sign-off policy is certified on two readings of a rule, then runs against four. Every one-step check passes. The two-step plan it approved fails on one of the new readings. This repository finds the failing branch in about 30 ms with a Lean 4 program whose decision procedure is proved sound, run as native code, and writes a receipt anyone can replay offline. For the shipped example the same verdict is also a kernel-checked theorem, [`ExportFixture.verdict`](lean/ExportFixture.lean#L76-L81).
+A sign-off policy is certified on two readings of a rule, then runs against four. Every one-step check passes. The two-step plan it approved fails on one of the new readings. This repository finds the failing branch in 42.78 ms in the shipped receipt with a Lean 4 program whose decision procedure is proved sound, run as native code, and writes a receipt anyone can replay offline. For the shipped example the same verdict is also a kernel-checked theorem, [`ExportFixture.verdict`](lean/ExportFixture.lean#L76-L81).
 
 | Check on [`agent_export_policy.json`](examples/agent_export_policy.json) | 2 retained → 4 full readings |
 |---|---|
@@ -8,8 +8,8 @@ A sign-off policy is certified on two readings of a rule, then runs against four
 | Root-menu equality at equal reply rates | SAFE |
 | Single-reading feasibility | SAFE, 4 of 4 can win alone |
 | Can the policy still win | yes → yes |
-| Two-step literal plan, native Lean run | ACCEPT → REJECT, 42.78 ms in process |
-| Same verdict, Lean kernel | `ExportFixture.verdict`, closed by `decide +kernel` |
+| Two-step literal plan, native Lean run | ACCEPT → REJECT, 42.78 ms in the shipped receipt |
+| Same verdict, kernel-checked fixture | `ExportFixture.verdict`, closed by `decide +kernel` |
 
 ## Replay offline
 
@@ -28,10 +28,10 @@ A completed audit or verification exits 0 whatever the verdict, so read the `ver
 
 ```text
 UNSAFE · approval does not transfer at 2 steps · every 1-step check agrees
-Release requires sign-off for both privacy and destination | 2 step(s)
+Release requires sign-off for both privacy and destination · 2 steps
 2 retained → 4 full readings
-One-step transfer SAFE | root-menu equality SAFE (equal rates)
-Single-reading feasibility SAFE (4/4 can win independently)
+One-step transfer SAFE · root-menu equality SAFE (equal rates)
+Single-reading feasibility SAFE (4/4 can win alone)
 Can win · retained yes · full yes
 Compromised openings · inspect_scope
 Single-reading plan check · Compliance · aggregate · SAFE
@@ -68,8 +68,8 @@ Three parametric theorems, each for every order or horizon:
 
 | Lean declaration | Statement |
 |---|---|
-| [`OrderBarrier.obstruction`](lean/OrderBarrier.lean#L593-L596) | For every order *m*, two equal-size extensions agree on root menus, on one-step behaviour and on every pooled product of up to *m* raw pins, yet the retained panel transfers to only one. No classifier of those statistics decides two-step transfer. The construction is the classical parity argument behind *k*-wise independence (Minsky and Papert, 1969). |
-| [`MenuWindow.sufficient`](lean/MenuWindow.lean#L89) | Panels whose deduplicated joint menu rows agree on every list of at most *h* actions agree on every literal plan through *h* rounds, in both directions. [`check_iff`](lean/MenuWindow.lean#L129) ties the executable checker to that condition. This is bounded behavioural equivalence, the length-*h* testing argument known from bisimulation. |
+| [`OrderBarrier.obstruction`](lean/OrderBarrier.lean#L593-L596) | For every order *m*, two equal-size extensions agree on root menus, on one-step behavior and on every pooled product of up to *m* raw pins, yet the retained panel transfers to only one. No classifier of those statistics decides two-step transfer. The construction is the classical parity argument behind *k*-wise independence (Minsky and Papert, 1969). |
+| [`MenuWindow.sufficient`](lean/MenuWindow.lean#L89) | Panels whose deduplicated joint menu rows agree on every list of at most *h* actions agree on every literal plan through *h* rounds, in both directions. [`check_iff`](lean/MenuWindow.lean#L129) ties the executable checker to that condition. This is bounded behavioral equivalence, the length-*h* testing argument known from bisimulation. |
 | [`MenuBarrier.sharp`](lean/MenuBarrier.lean#L353-L363) | Lists of *h* − 1 actions do not suffice for any positive *h*, even with exact lower-order frequencies. It reuses the parity construction, and each clause is its own named lemma. |
 
 One finite fixture certificate:
@@ -92,4 +92,12 @@ Copy the [export example](examples/agent_export_policy.json). Schema `target-aud
 
 ## Scope
 
-Verdicts hold for the finite readings you list, for literal contingent plans up to the chosen horizon, and for the model as written. The verifier does not run tools, authorize an export or infer a policy from prose. The export policy is a constructed example with no production data. `MenuWindow.sufficient` is a sufficient condition, so a joint-menu mismatch alone leaves transfer open. Timings cover native Lean processing measured in-process and exclude process start, Python parsing and the build. The four warnings `lake build` prints come from the unchanged public v0.3.0 sources. The game model is John Horty's reason model of precedential constraint (Horty, 2011), as formalised in public SeldenLean v0.3.0. The parity and bounded-equivalence arguments are classical; the contribution here is their formalisation inside Horty's multi-reading game, a decision procedure proved sound against it, and the receipt verifier. This repository is released under the Apache-2.0 [license](LICENSE), and the vendored sources in `public/` keep theirs. Built by Vinícius M. Pimenta with AI coding assistants. The Lean kernel checks every proof, and the commands above reproduce every verdict and count in this file; timings vary by machine.
+Verdicts hold for the finite readings you list, for literal contingent plans up to the chosen horizon, and for the model as written. The verifier does not run tools, authorize an export or infer a policy from prose. The export policy is a constructed example with no production data. `MenuWindow.sufficient` is a sufficient condition, so a joint-menu mismatch alone leaves transfer open. Timings cover native Lean processing measured in-process and exclude process start, Python parsing and the build. The four warnings `lake build` prints come from the unchanged public v0.3.0 sources.
+
+## Credit
+
+The game model is John Horty's reason model of precedential constraint (Horty, 2011), as formalized in public SeldenLean v0.3.0. The parity and bounded-equivalence arguments are classical; the contribution here is their formalization inside Horty's multi-reading game, a decision procedure proved sound against it, and the receipt verifier. The Lean kernel checks every proof, and the commands above reproduce every verdict and count in this file; timings vary by machine.
+
+Vinícius M. Pimenta directed this work and wrote it with AI coding assistants.
+
+Apache-2.0 [license](LICENSE) · Vinícius M. Pimenta. Vendored sources in `public/` keep their license.
