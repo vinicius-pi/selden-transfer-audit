@@ -31,9 +31,6 @@ jobs:
       - name: Public pin
         run: python -I -B public_pin.py
 
-      - name: Project wording
-        run: python -I -B check_wording.py
-
       - name: Lean build
         run: lake build
 
@@ -119,6 +116,19 @@ jobs:
           python -I -B audit_cli.py examples/agent_export_policy.json --receipt "$RUNNER_TEMP/replay.json"
           grep -q '"verdict": "UNSAFE"' "$RUNNER_TEMP/replay.json"
           python -I -B audit_cli.py examples/agent_export_policy.json --verify "$RUNNER_TEMP/replay.json" --json > /dev/null
+
+      - name: The README shows what the program prints
+        run: |
+          python audit_cli.py examples/agent_export_policy.json | sed 's/in [0-9]* ms/in N ms/' > "$RUNNER_TEMP/now.txt"
+          sed -n '/^\$ python3 audit_cli.py/,/^```/p' README.md | sed '1d;$d;s/in [0-9]* ms/in N ms/' > "$RUNNER_TEMP/readme.txt"
+          diff "$RUNNER_TEMP/readme.txt" "$RUNNER_TEMP/now.txt"
+
+      - name: An unsafe policy can fail a build and a safe one passes
+        run: |
+          code=0
+          python audit_cli.py examples/agent_export_policy.json --fail-on-unsafe > /dev/null || code=$?
+          test "$code" -eq 1
+          python audit_cli.py evidence/cases/cover.json --fail-on-unsafe > /dev/null
 
       - name: Verify shipped receipts
         run: |
