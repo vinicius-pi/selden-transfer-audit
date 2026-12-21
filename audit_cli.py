@@ -1,4 +1,4 @@
-"""Plain JSON multi-reading transfer audit. See README.md for the input and bounds."""
+"""Do plans approved on some readings of a policy hold on all of them? See README.md."""
 
 import argparse
 import json
@@ -130,86 +130,91 @@ def verify_many(objects, receipts, engine):
     return fresh
 
 
-def render(doc):
-    def yn(v):
-        return "yes" if v else "no"
+def plural(n, word):
+    return f"{n} {word}" + ("" if n == 1 else "s")
 
-    def show_plan(a, pad):
-        if not a:
-            yield pad + "stop"
-            return
-        row = a[0]
-        yield pad + row["action"]
+
+def show_plan(doc):
+    """The failing plan as a tree, with a note at the point where it breaks."""
+    failure = doc["witness"]["first_failure"]
+    under = failure["surviving_readings"]
+    names = ", ".join(under[:3]) + (f" and {len(under) - 3} more" if len(under) > 3 else "")
+    note = {
+        "target unmet": f"the plan is over and the goal is not secured under {names}",
+        "premature stop": f"the plan stops and the goal is not secured under {names}",
+        "opening unavailable": f"not available under {names}",
+        "unlisted ruling": f"the plan has no answer for this, and it can happen under {names}",
+    }[failure["reason"]]
+
+    def visit(plan, path, pad):
+        """What follows the last answer: a short remark, or the next action on lines of its own."""
+        if not plan:
+            remark = " → " + (note if failure["path"] == path else "done")
+            return [remark] if path else ["", f"{pad}do nothing{remark}"]
+        row, = plan
+        here = [*path, row["action"]]
+        lines = ["", pad + row["action"] + (" → " + note if failure["path"] == here else "")]
         for branch in row["branches"]:
-            label = pad + "  if " + branch["ruling"]
-            if branch["then"]:
-                yield label
-                yield from show_plan(branch["then"], pad + "    ")
-            else:
-                yield label + " → stop"
+            remark, *more = visit(branch["then"], [*here, branch["ruling"]], pad + "    ")
+            lines += [f'{pad}  "{branch["ruling"]}"{remark}', *more]
+        if failure["reason"] == "unlisted ruling" and failure["path"][:-1] == here:
+            lines.append(f'{pad}  "{failure["path"][-1]}" → {note}')
+        return lines
 
-    safe = doc["verdict"] == "SAFE"
-    wins = doc["single_reading_can_win"]
-    individually = sum(wins.values())
-    steps = f'{doc["horizon"]} step' + ("" if doc["horizon"] == 1 else "s")
-    if safe:
-        banner = f"SAFE · every approval transfers at {steps}"
+    return visit(doc["witness"]["plan"], [], "  ")
+
+
+def render(doc):
+    kept, wins = len(doc["retained_readings"]), doc["single_reading_can_win"]
+    total, alone = len(wins), sum(wins.values())
+    steps = plural(doc["horizon"], "step")
+    approved = plural(kept, "approved reading")
+    if doc["witness"] is not None:
+        lines = [f"UNSAFE. This plan passes on the {approved} and fails on all {total} together.",
+                 f'Goal: {doc["target"]}', *show_plan(doc), ""]
+        if doc["one_step_transfer"] == "SAFE":
+            lines.append("Checking one step at a time does not reveal it: every one-step plan that passes "
+                         f"on the {kept} passes on the {total}.")
+        else:
+            lines.append("A one-step plan already fails.")
+    elif doc["retained_can_win"]:
+        lines = [f"SAFE. Every plan of up to {steps} that passes on the {approved} "
+                 f"passes on all {total} together.", f'Goal: {doc["target"]}', ""]
     else:
-        banner = f"UNSAFE · approval does not transfer at {steps}"
-        if doc["one_step_transfer"] == "SAFE" and doc["root_reply_rates_equal"]:
-            banner += " · every 1-step check agrees"
-    lines = [
-        banner,
-        f'{doc["target"]} · {steps}',
-        f'{len(doc["retained_readings"])} retained → {len(wins)} full readings',
-        f'One-step transfer {doc["one_step_transfer"]} · '
-        f'root-menu equality {"SAFE (equal rates)" if doc["root_reply_rates_equal"] else "DIFFERENT RATES"}',
-        f'Single-reading feasibility {"SAFE" if individually == len(wins) else "MIXED" if individually else "NONE"}'
-        f' ({individually}/{len(wins)} can win alone)',
-        f'Can win · retained {yn(doc["retained_can_win"])} · full {yn(doc["full_can_win"])}',
-        'Compromised openings · ' + (", ".join(doc["compromised_openings"]) or "none"),
-    ]
-    if (w := doc["witness"]) is not None:
-        failure = w["first_failure"]
-        first = doc["retained_readings"][0]
-        individual = w["individual_accepts"]
-        lines.append(f'Single-reading plan check · {first} · {"SAFE" if individual[first] else "UNSAFE"}')
-        lines.extend(["Literal plan · retained ACCEPT · full REJECT", *show_plan(w["plan"], "  ")])
-        lines.append(f'First failure · {failure["reason"]} · ' + (" → ".join(failure["path"]) or "at root"))
-        lines.append("Readings on this branch · " + ", ".join(failure["surviving_readings"]))
-        rejected = [key for key, ok in individual.items() if not ok]
-        lines.append("Individual plan rejections · " + (", ".join(rejected) or "none"))
-        if doc["one_step_transfer"] == "UNSAFE":
-            lines.append("This failure is already detectable in one step.")
-    elif not doc["retained_can_win"]:
-        lines.append("Vacuous transfer · no retained positive strategy exists.")
+        lines = [f"SAFE, but only because no plan of up to {steps} passes on the {approved}.",
+                 f'Goal: {doc["target"]}', ""]
+    lines.append("Taken alone, " + ("every reading allows" if alone == total else f"{alone} of the {total} "
+                 f"readings allow{'s' * (alone == 1)}") + " a plan that reaches the goal.")
     if "profiles" in doc:
         info = doc["profiles"]
-        lines.append(f'Through {steps} · retained subset · ' +
-                     ("equivalence proved" if info["window_matches"] else "no projected proof"))
-        lines.append("All horizons · retained subset · " +
-                     ("equivalence proved" if info["retained_matches"] else "no profile proof"))
-        lines.append("Equivalent at every horizon · keep " + ", ".join(info["equivalent_representatives"]))
-    lines.extend([
-        f'Native Lean run {doc["lean_verification_ns"] / 1e6:.2f} ms in process · '
-        "decision procedure proved sound",
-        f'Public pin {doc["public_pin"][:7]} · {doc["checked_declarations"]} kernel constants '
-        "within {propext, Quot.sound}",
-    ])
+        keep = info["equivalent_representatives"]
+        for matches, span in ((info["window_matches"], f"plans of up to {steps}"),
+                              (info["retained_matches"], "plans of any length")):
+            lines.append(f"The {approved} can stand in for all {total} for {span}." if matches else
+                         f"No proof that the {approved} can stand in for all {total} for {span}.")
+        if len(keep) < total:
+            lines.append(f"These {len(keep)} can, for plans of any length: " + ", ".join(keep))
+    lines.append(f'Decided in {doc["lean_verification_ns"] / 1e6:.0f} ms by a procedure that is '
+                 "proved correct in Lean.")
     return "\n".join(lines)
 
 
 def main(argv=None):
+    if argv is None and not (sys.flags.isolated and sys.dont_write_bytecode):
+        # Restart in isolated mode, so that nothing outside this folder is imported.
+        return subprocess.run([sys.executable, "-I", "-B", __file__, *sys.argv[1:]]).returncode
     runtime()
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("policy", type=Path)
-    parser.add_argument("--receipt", type=Path, metavar="FRESH_FILE")
-    parser.add_argument("--json", action="store_true", help="emit only the structured receipt")
+    parser.add_argument("policy", type=Path, help="a policy file, see examples/")
+    parser.add_argument("--receipt", type=Path, metavar="NEW_FILE", help="write the full result as JSON")
+    parser.add_argument("--verify", type=Path, metavar="RECEIPT",
+                        help="replay a receipt in Lean and repeat the audit")
+    parser.add_argument("--fail-on-unsafe", action="store_true", help="exit 1 if the verdict is UNSAFE")
     parser.add_argument("--profiles", action="store_true",
-                        help="check projected menus and certify an all-horizon subset")
-    parser.add_argument("--verify", type=Path, help="replay supplied receipt and repeat the audit")
+                        help="also ask which readings can stand in for all of them")
+    parser.add_argument("--json", action="store_true", help="print the full result as JSON and nothing else")
     args = parser.parse_args(argv)
     try:
         policy = read_json(args.policy)
@@ -225,13 +230,13 @@ def main(argv=None):
             with args.receipt.open("x", encoding="utf-8", newline="\n") as f:
                 json.dump(doc, f, ensure_ascii=False, indent=2)
                 f.write("\n")
-        if not args.json:
-            if args.verify:
-                print("Receipt verified by fresh Lean replay")
-            print(render(doc))
-        if args.json or not args.receipt:
+        if args.json:
             print(canonical(doc))
-        return 0
+        else:
+            if args.verify:
+                print("The receipt is right. The audit was repeated from scratch and agrees.\n")
+            print(render(doc))
+        return int(args.fail_on_unsafe and doc["verdict"] == "UNSAFE")
     except (OSError, RuntimeError, ValueError, TypeError, KeyError, IndexError, StopIteration,
             subprocess.SubprocessError) as exc:
         print(f"INVALID — {exc}", file=sys.stderr)
