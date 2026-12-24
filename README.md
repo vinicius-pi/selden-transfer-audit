@@ -1,103 +1,83 @@
-# Two-step transfer audit
+# Transfer audit
 
-A sign-off policy is certified on two readings of a rule, then runs against four. Every one-step check passes. The two-step plan it approved fails on one of the new readings. This repository finds the failing branch in 42.78 ms in the shipped receipt with a Lean 4 program whose decision procedure is proved sound, run as native code, and writes a receipt anyone can replay offline. For the shipped example the same verdict is also a kernel-checked theorem, [`ExportFixture.verdict`](lean/ExportFixture.lean#L76-L81).
+You let an agent act under a policy. People read the policy in different ways, so you pick a few of the readings, test the agent's plans against those, and approve what passes. Then the agent goes to work, and someone applies a reading you did not test.
 
-| Check on [`agent_export_policy.json`](examples/agent_export_policy.json) | 2 retained → 4 full readings |
-|---|---|
-| One-step transfer | SAFE |
-| Root-menu equality at equal reply rates | SAFE |
-| Single-reading feasibility | SAFE, 4 of 4 can win alone |
-| Can the policy still win | yes → yes |
-| Two-step literal plan, native Lean run | ACCEPT → REJECT, 42.78 ms in the shipped receipt |
-| Same verdict, kernel-checked fixture | `ExportFixture.verdict`, closed by `decide +kernel` |
+This tool tells you whether the approvals still hold. You list the readings and say which ones you tested. The answer is SAFE when every plan that passes on the tested readings passes on all of them. Otherwise it is UNSAFE, and you get a plan that breaks together with the reply that breaks it.
 
-## Replay offline
-
-You need Lean 4.35.0 (elan reads [`lean-toolchain`](lean-toolchain)) and Python 3.12 or newer. The checker uses only the Python standard library, and nothing is downloaded. From the repository root:
-
-```sh
-python -I -B public_pin.py
-lake build
-python -I -B audit_cli.py examples/agent_export_policy.json --receipt .lake/replay.json
-python -I -B audit_cli.py examples/agent_export_policy.json --verify .lake/replay.json --json
-```
-
-`public_pin.py` checks the 29 vendored modules in [`public/`](public) against the 32 Git objects of public SeldenLean v0.3.0 at `fa31d79`. `lake build` runs 93 jobs, about a minute cold on a laptop, and fails on any axiom outside `{propext, Quot.sound}`. The audit refuses to overwrite a receipt, so pick a new filename for each run. `--verify` checks the policy digest, replays the plan with the native Lean program, runs the audit again and compares every field except the measured time. [CI](.github/workflows/ci.yml) runs these steps, verifies every shipped receipt and checks that a tampered receipt exits 2.
-
-A completed audit or verification exits 0 whatever the verdict, so read the `verdict` field. Invalid input and failed verification exit 2 with the reason on stderr. The third command prints:
+Checking one step at a time is not enough. In [the example](examples/agent_export_policy.json) an agent wants to release a report. Compliance reads the policy in two ways and Security in two others. Every one-step plan that passes on Compliance's readings also passes on all four, and each reading taken alone lets the report go out. Even so, a two-step plan that Compliance would approve breaks under Security:
 
 ```text
-UNSAFE · approval does not transfer at 2 steps · every 1-step check agrees
-Release requires sign-off for both privacy and destination · 2 steps
-2 retained → 4 full readings
-One-step transfer SAFE · root-menu equality SAFE (equal rates)
-Single-reading feasibility SAFE (4/4 can win alone)
-Can win · retained yes · full yes
-Compromised openings · inspect_scope
-Single-reading plan check · Compliance · aggregate · SAFE
-Literal plan · retained ACCEPT · full REJECT
+$ python3 audit_cli.py examples/agent_export_policy.json
+UNSAFE. This plan passes on the 2 approved readings and fails on all 4 together.
+Goal: Release requires sign-off for both privacy and destination
+
   inspect_scope
-    if Aggregate metrics only
+    "Aggregate metrics only"
       export_report
-        if Signed release certificate → stop
-    if Identifiable customer rows
+        "Signed release certificate" → done
+        "Export manifest only" → the plan has no answer for this, and it can happen under Security · aggregate
+    "Identifiable customer rows"
       redact_pii
-        if Signed release certificate → stop
-First failure · unlisted ruling · inspect_scope → Aggregate metrics only → export_report → Export manifest only
-Readings on this branch · Security · aggregate
-Individual plan rejections · Security · aggregate, Security · identifiable
-Native Lean run 42.78 ms in process · decision procedure proved sound
-Public pin fa31d79 · 995 kernel constants within {propext, Quot.sound}
+        "Signed release certificate" → done
+
+Checking one step at a time does not reveal it: every one-step plan that passes on the 2 passes on the 4.
+Taken alone, every reading allows a plan that reaches the goal.
+Decided in 29 ms by a procedure that is proved correct in Lean.
 ```
 
-The plan inspects scope, exports the aggregate report and expects a signed release certificate. Under `Security · aggregate`, `export_report` can return `Export manifest only`, a ruling the plan never listed. Twenty repeat runs on one laptop took 17 to 77 ms, always with the same verdict.
+## Try it
 
-## Shipped receipts
+You need Python 3.12 and [elan](https://github.com/leanprover/elan), which fetches the right version of Lean. There is nothing else to install. The first run builds the Lean program and takes about a minute.
 
-| Input | Receipt | Result | Native Lean time |
-|---|---|---|---:|
-| [Export policy](examples/agent_export_policy.json) | [agent.receipt.json](evidence/agent.receipt.json) | UNSAFE, 2 of 4 readings retained | 42.78 ms |
-| [Six-record cover](evidence/cases/cover.json) | [cover.receipt.json](evidence/cases/cover.receipt.json) | SAFE through 2 steps, 6 of 64 retained | 11.88 s |
-| [Correlated six](evidence/cases/correlated.json) | [correlated.receipt.json](evidence/cases/correlated.receipt.json) | UNSAFE, 6 of 64 retained | 4.41 s |
+```sh
+python3 audit_cli.py examples/agent_export_policy.json
+```
 
-Check any row with `python -I -B audit_cli.py POLICY --verify RECEIPT --json`. Both 64-record cases keep six readings with equal single-field frequencies and pass the one-step check. Only the cover matches the full panel's joint menus, reported as `window_matches` under `--profiles`. An edited receipt field fails with `receipt mismatch`, and an edited plan fails the Lean replay.
+| Option | What it does |
+| --- | --- |
+| `--fail-on-unsafe` | Exit with code 1 when the verdict is UNSAFE, so that a CI job stops |
+| `--receipt FILE` | Write the full result to a new JSON file |
+| `--verify FILE` | Repeat the audit and check that a receipt is right |
+| `--profiles` | Also ask which readings can stand in for all of them |
+| `--json` | Print the full result as JSON and nothing else |
 
-## What is proved
+Input that is not a valid policy exits with code 2.
 
-Three parametric theorems, each for every order or horizon:
+## Write your own policy
 
-| Lean declaration | Statement |
-|---|---|
-| [`OrderBarrier.obstruction`](lean/OrderBarrier.lean#L593-L596) | For every order *m*, two equal-size extensions agree on root menus, on one-step behavior and on every pooled product of up to *m* raw pins, yet the retained panel transfers to only one. No classifier of those statistics decides two-step transfer. The construction is the classical parity argument behind *k*-wise independence (Minsky and Papert, 1969). |
-| [`MenuWindow.sufficient`](lean/MenuWindow.lean#L89) | Panels whose deduplicated joint menu rows agree on every list of at most *h* actions agree on every literal plan through *h* rounds, in both directions. [`check_iff`](lean/MenuWindow.lean#L129) ties the executable checker to that condition. This is bounded behavioral equivalence, the length-*h* testing argument known from bisimulation. |
-| [`MenuBarrier.sharp`](lean/MenuBarrier.lean#L353-L363) | Lists of *h* − 1 actions do not suffice for any positive *h*, even with exact lower-order frequencies. It reuses the parity construction, and each clause is its own named lemma. |
+Copy the example and change it. A policy file has these parts:
 
-One finite fixture certificate:
+- `factors`: things that support or oppose what the agent wants, such as a signed certificate or an open privacy review.
+- `common_rules` and `readings`: which factor prevails over which. The common rules hold on every reading, and each reading adds its own.
+- `actions`: what the agent can do, and the factors that come up when it does.
+- `target`: what the agent is trying to get approved.
+- `retained_readings`: the readings you tested.
+- `horizon`: how many steps to look ahead, 1 or 2.
 
-| Lean declaration | Statement |
-|---|---|
-| [`ExportFixture.verdict`](lean/ExportFixture.lean#L76-L81) | For `agent_export_policy.json`, every one-step approval on the two retained readings passes on all four, and one two-step plan passes on the two and fails on the four. `decide +kernel` evaluates the parser, the decider and the plan on the exact numeric request `bridge.py` sends for that file. CI checks that request and the plan against the JSON file and the shipped receipt. It covers this one input and nothing more. |
+When the agent acts, a reviewer replies by naming one factor. The reply has to respect the rules of at least one reading that is still possible, and from then on it counts as a rule itself. The agent reaches its goal when no later reply could go against it. A plan says what to do after each reply.
 
-Every other verdict, including both 64-record cases, comes from the compiled program. The kernel has checked the decision procedure it runs ([`subsumes_iff`](lean/Decide.lean#L30), [`exact_inclusion`](lean/Power.lean#L219), [`leak_certificate`](lean/Strategy.lean#L120)), not each run.
+There can be up to 64 readings, 128 factors and 16 actions.
 
-[`lean/`](lean) holds 208 theorems written by hand. [`Inventory.lean`](lean/Inventory.lean) checks all 995 kernel constants in those modules, compiler-generated ones included, against `{propext, Quot.sound}` during `lake build`, and `bridge.py` checks the hand-written count against the source text. Zero `sorry`, zero `native_decide`, warnings are errors. [`evidence/axioms.txt`](evidence/axioms.txt) records the per-module counts. CI then exports every module with its full import closure, 62,928 declarations from `Init` up and `ExportFixture.verdict` among them, and re-checks them with [nanoda](https://github.com/ammkrn/nanoda_lib), an independent kernel that ships with the Lean 4.35.0 toolchain.
+## Why believe the verdict
 
-## Write a policy
+The verdict comes from a compiled Lean program. Lean has checked a proof that its procedure answers exactly the question above ([`exact_inclusion`](lean/Power.lean), [`subsumes_iff`](lean/Decide.lean)) and that the plan it prints really does pass on the tested readings and fail on the full set ([`leak_certificate`](lean/Strategy.lean)). For the export example, Lean's kernel has checked the verdict itself, without relying on the compiler ([`ExportFixture.verdict`](lean/ExportFixture.lean)).
 
-Copy the [export example](examples/agent_export_policy.json). Schema `target-audit/3` takes a horizon of 1 or 2, 2–128 factors that each `supports` or `opposes`, common rules, 2–64 readings with their own rules, 1–16 actions, one target and a nonempty list of retained readings. A rule such as `{"prevails": "Signed release certificate", "over": "Unresolved privacy review"}` is one precedent between opposing factors. Duplicate keys, unknown names, contradictory readings, floats and files over 2 MB exit 2. Add `--profiles` to check joint menus through the horizon and to print a subset of readings that `SemanticProfile.compression_exact` proves equivalent at every horizon.
+Three more theorems say what a shortcut could and could not do:
 
-## Trust boundary
+- **Statistics cannot decide it.** For every *m* there are two policies with the same tested readings, the same verdict on every one-step plan, and the same number of readings containing any given *m* rules. One is safe and the other is not. ([`OrderBarrier.obstruction`](lean/OrderBarrier.lean))
+- **Comparing replies is enough.** If every sequence of up to *h* actions can get the same replies from the tested readings as from all of them, then every plan of up to *h* steps carries over. ([`MenuWindow.sufficient`](lean/MenuWindow.lean))
+- **Looking one step less is not.** ([`MenuBarrier.sharp`](lean/MenuBarrier.lean))
 
-[`bridge.py`](bridge.py) validates the schema and maps names to ordinal IDs. The native Lean program reads only numbers. It rebuilds each reading's history, checks consistency, evaluates transfer, picks a compact failing plan and replays it on both panels and on every single reading. The axiom bound covers the Lean code. The Lean compiler, the name binding in Python and the policy file you supply are separate trust assumptions. For the shipped example, `ExportFixture` takes the compiler out of that list.
+The arguments are classical: parity functions and *k*-wise independence for the first and third, bounded bisimulation for the second.
 
-## Scope
+## Limits
 
-Verdicts hold for the finite readings you list, for literal contingent plans up to the chosen horizon, and for the model as written. The verifier does not run tools, authorize an export or infer a policy from prose. The export policy is a constructed example with no production data. `MenuWindow.sufficient` is a sufficient condition, so a joint-menu mismatch alone leaves transfer open. Timings cover native Lean processing measured in-process and exclude process start, Python parsing and the build. The four warnings `lake build` prints come from the unchanged public v0.3.0 sources.
+The verdict is about the readings you list, plans of one or two steps, and the model above. The tool does not read a policy written in prose, and it does not watch the agent run. The export policy is an invented example.
 
-## Credit
+## For reviewers
 
-The game model is John Horty's reason model of precedential constraint (Horty, 2011), as formalized in public SeldenLean v0.3.0. The parity and bounded-equivalence arguments are classical; the contribution here is their formalization inside Horty's multi-reading game, a decision procedure proved sound against it, and the receipt verifier. The Lean kernel checks every proof, and the commands above reproduce every verdict and count in this file; timings vary by machine.
+The Lean code in [`lean/`](lean) builds on 29 modules of [SeldenLean 0.3.0](https://github.com/vinicius-pi/SeldenLean/tree/v0.3.0), copied unchanged into [`public/`](public) and checked against their Git hashes on every run ([`public_pin.py`](public_pin.py)). `lake build` fails if anything in `lean/` contains a `sorry` or depends on an axiom other than `propext` and `Quot.sound`. [CI](.github/workflows/ci.yml) has a second checker, [nanoda](https://github.com/ammkrn/nanoda_lib), go over every proof, repeats the three audits in [`evidence/`](evidence), and makes sure that a receipt someone has tampered with is rejected.
 
-Vinícius M. Pimenta directed this work and wrote it with AI coding assistants.
+## About
 
-Apache-2.0 [license](LICENSE) · Vinícius M. Pimenta. Vendored sources in `public/` keep their license.
+The model of rules and replies is John Horty's reason model of precedent ([2011](https://doi.org/10.1017/S1352325211000036)). Vinícius M. Pimenta directed this work and wrote it with AI coding assistants. [Apache 2.0](LICENSE).
